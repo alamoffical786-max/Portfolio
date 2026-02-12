@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Farhan Alam | Portfolio</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-bg: #132a0f;
+            --secondary-bg: #274371;
+            --accent-color: #38f838;
+            --text-main: #f9fcf8;
+            --text-dim: #9fb894;
+            --card-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.3);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', 'Segoe UI', sans-serif;
+        }
+
+        body {
+            background-color: var(--primary-bg);
+            color: var(--text-main);
+            line-height: 1.6;
+            scroll-behavior: smooth;
+        }
+
+        /* Navigation */
+        header {
+            background: rgba(42, 15, 31, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 0.8rem 5%;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid #33415557;
+        }
+
+        .profile-brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .logo {
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            border: 2px solid var(--accent-color);
+            object-fit: cover;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 25px;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-dim);
+            font-size: 0.9rem;
+            font-weight: 500;
+            transition: 0.3s;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .nav-links a:hover {
+            color: var(--accent-color);
+        }
+
+        /* Hero Section */
+        section { padding: 100px 10%; min-height: 90vh; }
+        
+        .hero {
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            background: radial-gradient(circle at top right, #1e293b 0%, #0f172a 100%);
+        }
+
+        h1 { font-size: 4rem; margin-bottom: 5px; letter-spacing: -1px; }
+        .subheading { color: var(--accent-color); font-size: 1.4rem; font-weight: 300; margin-bottom: 30px; }
+
+        .btn-download {
+            padding: 15px 35px;
+            background: var(--accent-color);
+            color: var(--primary-bg);
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: bold;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            transition: 0.3s ease;
+            box-shadow: 0 4px 14px 0 rgba(56, 189, 248, 0.39);
+        }
+
+        .btn-download:hover { transform: translateY(-3px); box-shadow: 0 6px 20px rgba(56, 189, 248, 0.45); }
+
+        /* Grid & Cards */
+        h2 { font-size: 2.5rem; margin-bottom: 40px; border-left: 5px solid var(--accent-color); padding-left: 15px; }
+
+        .grid-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .card {
+            background: var(--secondary-bg);
+            padding: 30px;
+            border-radius: 15px;
+            border: 1px solid #334155;
+            transition: 0.4s;
+            position: relative;
+        }
+
+        .card:hover { border-color: var(--accent-color); transform: translateY(-5px); }
+
+        /* Certificates Styling */
+        .cert-card { padding: 0; overflow: hidden; }
+        .cert-img { width: 100%; height: 200px; object-fit: cover; border-bottom: 1px solid #334155; }
+        .cert-content { padding: 20px; }
+        .cert-link { color: var(--accent-color); text-decoration: none; font-weight: bold; font-size: 0.9rem; }
+
+        /* Routine Table */
+        .table-container { overflow-x: auto; background: var(--secondary-bg); border-radius: 15px; padding: 20px; }
+        table { width: 100%; border-collapse: collapse; min-width: 600px; }
+        th, td { padding: 18px; text-align: center; border-bottom: 1px solid #334155; }
+        th { color: var(--accent-color); text-transform: uppercase; font-size: 0.8rem; letter-spacing: 1px; }
+
+        /* Footer */
+        footer {
+            padding: 60px 10% 30px;
+            background: #020617;
+            text-align: center;
+            border-top: 1px solid #1e293b;
+        }
+
+        .social-icons { margin-bottom: 30px; }
+        .social-icons a {
+            color: var(--text-dim);
+            font-size: 1.8rem;
+            margin: 0 20px;
+            transition: 0.3s;
+        }
+
+        .social-icons a:hover { color: var(--accent-color); transform: scale(1.2); }
+
+        @media (max-width: 768px) {
+            .nav-links { display: none; }
+            h1 { font-size: 2.8rem; }
+            section { padding: 80px 5%; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="profile-brand">
+            <img src="profilelogo.jpeg" alt="Farhan" class="logo">
+            <span style="font-weight: 700; font-size: 1.1rem; color: #fff;">FARHAN ALAM</span>
+        </div>
+        <ul class="nav-links">
+            <li><a href="#about">About</a></li>
+            <li><a href="#education">Education</a></li>
+            <li><a href="#skills">Skills</a></li>
+            <li><a href="#projects">Projects</a></li>
+            <li><a href="#certificates">Certificates</a></li>
+            
+        </ul>
+    </header>
+
+    <section class="hero" id="about">
+        <h1>Farhan Alam</h1>
+        <p class="subheading">B.Tech CSE Student & Developer</p>
+        <p style="max-width: 700px; color: var(--text-dim); font-size: 1.1rem; margin-bottom: 40px;">
+            I am a B.Tech Computer Science student at <strong>KIIT University (2024-2028)</strong>. 
+            I specialize in software fundamentals and modern web technologies, aiming to build scalable 
+            and efficient digital solutions.
+        </p>
+        <a href="#" class="btn-download"><i class="fas fa-cloud-download-alt"></i> DOWNLOAD RESUME</a>
+    </section>
+
+    <section id="education">
+        <h2>Education</h2>
+        <div class="grid-container">
+            <div class="card">
+                <i class="fas fa-university" style="font-size: 2rem; color: var(--accent-color); margin-bottom: 15px;"></i>
+                <h3>B.Tech in CSE</h3>
+                <p>KIIT University, Bhubaneswar</p>
+                <p style="color: var(--accent-color); font-weight: bold; margin-top: 10px;">2024 - 2028</p>
+            </div>
+            <div class="card">
+                <i class="fas fa-school" style="font-size: 2rem; color: var(--accent-color); margin-bottom: 15px;"></i>
+                <h3>High Schooling</h3>
+                <p>National Infotech College, Birgunj</p>
+                <p style="color: var(--accent-color); font-weight: bold; margin-top: 10px;">Completed</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="skills" style="background: #0b1120;">
+        <h2>Technical Skills</h2>
+        <div class="grid-container">
+            <div class="card">
+                <h4 style="color: var(--accent-color); margin-bottom: 15px;">Languages</h4>
+                <p>C, C++, Java, Python</p>
+            </div>
+            <div class="card">
+                <h4 style="color: var(--accent-color); margin-bottom: 15px;">Web & DB</h4>
+                <p>HTML5, CSS3, SQL (DBMS)</p>
+            </div>
+            <div class="card">
+                <h4 style="color: var(--accent-color); margin-bottom: 15px;">Engineering Tools</h4>
+                <p>MATLAB, AutoCAD, MS Office</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="projects">
+        <h2>Featured Projects</h2>
+        <div class="grid-container">
+            <div class="card">
+                <h3>Portfolio 1.0</h3>
+                <p style="color: var(--text-dim); margin-top: 10px;">A professional responsive portfolio website built using HTML5 and CSS3 to showcase academic progression.</p>
+            </div>
+            <div class="card">
+                <h3>Library Management System</h3>
+                <p style="color: var(--text-dim); margin-top: 10px;">A project using C++/Java to handle database records of books and student issues.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="certificates" style="background: #0b1120;">
+        <h2>Certificates</h2>
+        <div class="grid-container">
+            <div class="card cert-card">
+                <img src="https://via.placeholder.com/400x250" alt="Cert 1" class="cert-img">
+                <div class="cert-content">
+                    <h3>Google Drive Certification</h3>
+                    <p style="font-size: 0.8rem; color: var(--text-dim); margin-bottom: 15px;">Verified via Google Drive</p>
+                    <a href="https://drive.google.com/file/d/1KAAiY_6QSoK-48LzKkrFTTxGHSSVBwZb/view?usp=drive_link" target="_blank" class="cert-link">VIEW DOCUMENT <i class="fas fa-external-link-alt"></i></a>
+                    <a href="https://drive.google.com/file/d/1X7CeE0RCUDIdArRF9KgTWkdOK6LwCm8e/view" target="_blank" class="cert-link">VIEW DOCUMENT <i class="fas fa-external-link-alt"></i></a>
+                    <a href="https://drive.google.com/drive/folders/1kFlWsDr4bNg70U4NklexQJaIdd7qpOmF" target="_blank" class="cert-link">VIEW DOCUMENT <i class="fas fa-external-link-alt"></i></a>
+                    <a href="https://drive.google.com/drive/folders/1kFlWsDr4bNg70U4NklexQJaIdd7qpOmF" target="_blank" class="cert-link">VIEW DOCUMENT <i class="fas fa-external-link-alt"></i></a>
+                </div>
+            </div>
+            </div>
+    </section>
+
+    <footer>
+        <div class="social-icons">
+            <a href="#"><i class="fab fa-linkedin-in"></i></a>
+            <a href="#"><i class="fab fa-github"></i></a>
+            <a href="#"><i class="fab fa-instagram"></i></a>
+            <a href="mailto:farhan@example.com"><i class="far fa-envelope"></i></a>
+        </div>
+        <p style="color: var(--text-dim);">&copy; 2024 - 2028 Farhan Alam | KIIT University</p>
+        <p style="font-size: 0.8rem; margin-top: 10px; color: #334155;">Designed for Excellence</p>
+    </footer>
+
+</body>
+</html>
